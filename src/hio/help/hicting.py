@@ -8,8 +8,7 @@ from  ordered_set import OrderedSet as oset
 
 
 class Hict(CIMultiDict):
-    """
-    Hict is a Case Insensitive Keyed Multiple valued dictionary like class that
+    """Hict is a Case Insensitive Keyed Multiple valued dictionary like class that
     extends CIMultiDict and is used for HTTP headers which have case insentive
     labels.
     Insertion order of keys preserved.
@@ -114,8 +113,7 @@ class Hict(CIMultiDict):
 
 
 class Mict(MultiDict):
-    """
-    Mict is a multiple valued dictionary like class that extends  MultiDict.
+    """Mict is a multiple valued dictionary like class that extends  MultiDict.
     Insertion order of keys preserved.
     Associated with each key is a valuelist i.e. a list of values for that key.
 

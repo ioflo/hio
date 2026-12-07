@@ -89,14 +89,14 @@ setup(
     python_requires='~=3.14.0',
     install_requires=[
         'lmdb==2.3.0',
-        'msgpack==1.2.2',
-        'cbor2==6.1.4',
-        'multidict==6.9.1',
-        'falcon==4.3.1',
+        'msgpack==1.2.4',
+        'cbor2==6.3.0',
+        'multidict==7.2.1',
+        'falcon==4.4.0',
         'ordered-set==4.1.0',
         'sortedcontainers==2.4.0',
         'pysodium==0.7.19',
-        'blake3==1.0.9',
+        'blake3==1.0.12',
     ],
     extras_require={
         #'test': [
@@ -108,8 +108,8 @@ setup(
         #],
     },
     tests_require=[
-                    'coverage==7.16.0',
-                    'pytest==9.1.1',
+                    'coverage==7.18.0',
+                    'pytest==9.2.0',
                     'pytest-cov==7.1.0',
                     'pytest-shell==0.3.2',
                     'pytest-xdist==3.8.0',
