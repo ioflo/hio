@@ -95,7 +95,7 @@ setup(
         'falcon==4.3.1',
         'ordered-set==4.1.0',
         'sortedcontainers==2.4.0',
-        'pysodium==0.7.18',
+        'pysodium==0.7.19',
         'blake3==1.0.9',
     ],
     extras_require={
