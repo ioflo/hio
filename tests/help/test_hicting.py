@@ -49,7 +49,7 @@ def test_hict():
     with pytest.raises(KeyError):
         h.naball("z")
 
-    assert list(h.keys()) == ['a', 'b', 'c', 'a', 'b', 'c']
+    assert list(h.keys()) == ['a', 'b', 'c']
 
     assert h.firsts() == [('a', 1), ('b', 2), ('c', 3)]
 
@@ -63,7 +63,7 @@ def test_hict():
     h.add("B", 8)
     h.add("c", 9)
 
-    assert list(h.keys()) == ['A', 'b', 'C', 'a', 'B', 'c']
+    assert list(h.keys()) == ['A', 'b', 'C']  # only first one of each case insensitive pair
     assert list(h.values()) == [1, 2, 3, 7, 8, 9]
     assert list(h.items()) == [('A', 1), ('b', 2), ('C', 3), ('a', 7), ('B', 8), ('c', 9)]
     assert repr(h) == "Hict([('A', 1), ('b', 2), ('C', 3), ('a', 7), ('B', 8), ('c', 9)])"
@@ -126,7 +126,7 @@ def test_mict():
     with pytest.raises(KeyError):
         m.naball("z")
 
-    assert list(m.keys()) == ['a', 'b', 'c', 'a', 'b', 'c']
+    assert list(m.keys()) == ['a', 'b', 'c']
 
     assert m.firsts() == [('a', 1), ('b', 2), ('c', 3)]
 
