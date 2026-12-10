@@ -27,7 +27,7 @@ One for the system in:
 
 The other for unittests in:
 
-ioflo/aio/test/tls/certs
+/test/tls/certs
 
 Do not use the same certs for the system and unittests since the unittest certs
 are public
@@ -40,11 +40,12 @@ $ sudo -s
 # cd /etc/pki/tls/certs/
 
 
-
 For the unittests
 
-$ cd ioflo/ioflo/aio/test/tls/certs
-$ cd /Data/Code/public/ioflo/ioflo/aio/test/tls/certs/
+$ cd /tests/core/tcp/certs/
+$ cd /tests/core/tcp/tls/certs
+
+
 -------
 client
 --------
@@ -60,20 +61,40 @@ For some fields there will be a default value,
 If you enter '.', the field will be left blank.
 -----
 Country Name (2 letter code) [AU]:US
-State or Province Name (full name) [Some-State]:UTAH
+State or Province Name (full name) [Some-State]:Utah
 Locality Name (eg, city) []:Lindon
-Organization Name (eg, company) [Internet Widgits Pty Ltd]: Ioflo
-Organizational Unit Name (eg, section) []: HQ
+Organization Name (eg, company) [Internet Widgits Pty Ltd]:KF
+Organizational Unit Name (eg, section) []:HQ
 Common Name (e.g. server FQDN or YOUR name) []:localhost
-Email Address []: sam@ioflo.com
+Email Address []:sam@kerisuite.org
 
 Please enter the following 'extra' attributes
 to be sent with your certificate request
 A challenge password []:
 An optional company name []:
 
-$ openssl req -x509 -days 365 -key client_key.pem -in client_csr.pem -out client_cert.pem
-$ openssl req -x509 -days 10000 -key client_key.pem -in client_csr.pem -out client_cert.pem
+
+% openssl x509 -req \
+    -days 10000 \
+    -in client_csr.pem \
+    -signkey client_key.pem \
+    -copy_extensions copy \
+    -subj "/CN=localhost" \
+    -extfile <(printf "subjectAltName=DNS:localhost,IP:127.0.0.1\n") \
+    -out client_cert.pem
+
+
+Certificate request self-signature ok
+subject=C=US, ST=Utah, L=Lindon, O=KF, OU=HQ, CN=localhost, emailAddress=sam@kerisuite.org
+
+To check the subject run:
+
+% openssl x509 -in client_cert.pem -noout -subject -ext subjectAltName
+subject=CN=localhost
+X509v3 Subject Alternative Name:
+    DNS:localhost, IP Address:127.0.0.1
+
+
 $ cat  client_key.pem  client_cert.pem > client.pem
 
 ------
@@ -93,33 +114,46 @@ If you enter '.', the field will be left blank.
 Country Name (2 letter code) [AU]:US
 State or Province Name (full name) [Some-State]:Utah
 Locality Name (eg, city) []:Lindon
-Organization Name (eg, company) [Internet Widgits Pty Ltd]: Ioflo
-Organizational Unit Name (eg, section) []: HQ
+Organization Name (eg, company) [Internet Widgits Pty Ltd]:KF
+Organizational Unit Name (eg, section) []:HQ
 Common Name (e.g. server FQDN or YOUR name) []:localhost
-Email Address []: sam@ioflo.com
+Email Address []:sam@kerisuite.org
 
 Please enter the following 'extra' attributes
 to be sent with your certificate request
 A challenge password []:
 An optional company name []:
 
-$ openssl req -x509 -days 365 -key server_key.pem -in server_csr.pem -out server_cert.pem
-$ openssl req -x509 -days 10000 -key server_key.pem -in server_csr.pem -out server_cert.pem
+
+% openssl x509 -req \
+    -days 10000 \
+    -key server_key.pem \
+    -in server_csr.pem \
+    -subj "/CN=localhost" \
+    -extfile <(printf "subjectAltName=DNS:localhost,IP:127.0.0.1,IP:::1\nbasicConstraints=CA:FALSE\nextendedKeyUsage=serverAuth\nkeyUsage=digitalSignature,keyEncipherment\n") \
+    -out server_cert.pem
+
+
+Certificate request self-signature ok
+subject=C=US, ST=Utah, L=Lindon, O=KF, OU=HQ, CN=localhost, emailAddress=sam@kerisuite.org
+
+
+To Check run:
+% openssl x509 -in server_cert.pem -noout -subject -ext subjectAltName
+subject=CN=localhost
+X509v3 Subject Alternative Name:
+    DNS:localhost, IP Address:127.0.0.1, IP Address:0:0:0:0:0:0:0:1
+
+% % openssl x509 -in server_cert.pem -noout -checkhost localhost
+
+Hostname localhost does match certificate
+
 $ cat server_key.pem  server_cert.pem > server.pem
-
-
 $ cp server_key.pem localhost.key
 $ cp server_cert.pem localhost.crt
 $ cp server.pem localhost.pem
 
 
-The first time try to access bottle server with this certificate Safari
-will complain about the certificate. Check the box to trust and Safari
-will add it to the keychain.
-
-https://localhost:8080/echo
-
-Google chrome will then accept it as valid.
 
 After 1 year the certificates will be bad.
 
@@ -132,3 +166,28 @@ $ sudo -s
 
 chmod 444 is r only no write or execute
 chmod ugo-w
+
+On system versions need to remove write permissions
+
+$ sudo -s
+# chmod 444 client_key.pem client_cert.pem client.pem client_csr.pem
+# chmod 444 server_key.pem server_cert.pem server.pem server_csr.pem
+# chmod 444 localhost.crt localhost.key localhost.pem
+
+chmod 444 is r only no write or execute
+chmod ugo-w
+
+
+
+The first time try to access a local server with this certificate browsers
+like Safari
+will complain about the certificate. Check the box to trust and Safari
+will add it to the keychain.
+
+https://localhost:8080/echo
+
+Google chrome will then accept it as valid.
+
+
+
+After 10000 days the certificates will be bad.
