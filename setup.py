@@ -44,7 +44,7 @@ from setuptools import setup
 
 setup(
     name='hio',
-    version='0.7.23',  #  also change in src/hio/__init__.py
+    version='0.7.24',  #  also change in src/hio/__init__.py
     license='Apache Software License 2.0',
     description='Hierarchical Concurrency with Async IO',
     long_description=("HIO Hierarchical Concurrency and Asynchronous IO Library. "
@@ -88,7 +88,7 @@ setup(
     ],
     python_requires='~=3.14.0',
     install_requires=[
-        'lmdb==2.3.0',
+        'lmdb==3.0.0',
         'msgpack==1.2.4',
         'cbor2==6.3.0',
         'multidict==7.2.1',
